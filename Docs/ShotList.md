@@ -64,4 +64,5 @@ moments by its own Activation track (`VFX_*`). Put the particle system inside th
 6. Animation Tracks: Fox_Referee + Fox_Referee Root (walk-in) ✅; crowd cheer via `FX Crowd cheer` Signal (72.3 s) → `CrowdCheer` on Crowd ✅ (Play mode only)
 7. Activation Tracks: VFX objects (one per effect) ✅ (empty slots)
 8. Animation Track: lights (intensity/color)
-9. Signal Track: impulse shakes / one-shot effects
+9. Signal Track: impulse shakes / one-shot effects ✅
+10. Audio Tracks ✅: `AUDIO Music` (epic-dramatic, starts 4.65 s so its drop lands on the charge at 32 s; dips during slow-mo; fades out 78.3–80) and `AUDIO SFX` (punch on every hit cue, KO thud, crowd cheer from 72.3 s). All audio is free, no credits needed.
