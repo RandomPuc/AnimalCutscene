@@ -23,6 +23,14 @@ Owners: **A/B = Christian** (Elli may take A or B), **C = Daria**.
 The fighters' Root objects move along the paths through the `Fighter_* Root (path)` tracks (`Fighter_*_Root_PathMove.anim`:
 position, turns and ground height). If a run's timing or route changes, those clips have to be regenerated.
 
+## Fight (0:32–1:20) – built on the Timeline
+Charge (32–32.85) → brawl with different attack/defense chains per fighter (to 46) → exchange with matched hits and reactions (46–56) →
+Red `Attack02` and Blue `GetHit` at 0.3× speed, Blue knocked back 1.1 m (57–59.8) → Blue `Dizzy` → `Die01` (67.5, held) → Red `Victory01` + `Dance01` (72–80).
+The referee steps back east at 32–34.8. The Director holds its last frame at the end. Cameras: `CM_Brawl_Orbit` (half circle), `CM_Exchange_Handheld_A/B` (handheld noise),
+`CM_FinalPunch_Slow` (push-in), `CM_KO`, `CM_Victory_Crane`.
+**VFX slots for Daria:** `--- VFX --- / Fight_VFX_Slots` holds empty, inactive objects (BrawlCloud, HitSparks, PunchImpact, KOStars, Confetti), each switched on at the right
+moments by its own Activation track (`VFX_*`). Put the particle system inside the matching object and it will fire on time.
+
 ## Shots
 
 | # | Time | Camera (Cinemachine) | What happens | Animation clips | VFX (Daria) | Light / Post (A) |
@@ -53,6 +61,6 @@ position, turns and ground height). If a run's timing or route changes, those cl
 4. Animation Track: Fighter_Blue ✅
 5. Animation Track: Fighter_Blue Root (path) ✅
 6. Animation Tracks: Fox_Referee + Fox_Referee Root (walk-in) ✅ (crowd cheer for shot 10 still to do)
-7. Activation Tracks: VFX objects (one per effect)
+7. Activation Tracks: VFX objects (one per effect) ✅ (empty slots)
 8. Animation Track: lights (intensity/color)
 9. Signal Track: impulse shakes / one-shot effects
