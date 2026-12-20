@@ -1,6 +1,6 @@
 # Shot List – Boxing Showdown (~80 s)
 
-Fighters: **Fighter_Red** = PartyMonsterDuo `P01`, **Fighter_Blue** = `C01` (swap if you prefer the look).
+Fighters: **Fighter_Red** = PartyMonsterDuo `C01`, **Fighter_Blue** = `C02` (Polyart style; `P01`/`P02` are the same two monsters in PBR style).
 Crowd / referee: CubeAnimals `Fox` (duplicate + tint materials for a crowd, one Fox as referee).
 Setting: **town-square showdown at dusk** (RPG Town asset pack). Fighters come from opposite streets and meet on the
 PartyMonsterDuo `StageMesh` as a makeshift stage in the middle of the square (ropes optional). Fox crowd around the square.
