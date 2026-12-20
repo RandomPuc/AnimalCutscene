@@ -1,36 +1,58 @@
 # Shot List – Boxing Showdown (~80 s)
 
-Fighters: **Fighter_Red** = PartyMonsterDuo `C01`, **Fighter_Blue** = `C02` (Polyart style; `P01`/`P02` are the same two monsters in PBR style).
-Crowd / referee: CubeAnimals `Fox` (duplicate + tint materials for a crowd, one Fox as referee).
-Setting: **town-square showdown at dusk** (RPG Town asset pack). Fighters come from opposite streets and meet on the
-PartyMonsterDuo `StageMesh` as a makeshift stage in the middle of the square (ropes optional). Fox crowd around the square.
+Fighters: **Fighter_Red** = PartyMonsterDuo `C01`, **Fighter_Blue** = `C02` (Polyart style).
+Crowd / referee: CubeAnimals `Fox`, 18 crowd foxes (`Fox_Crowd_01–18`) in recoloured variants plus a grey `Fox_Referee`, all under `--- CHARACTERS --- / Crowd`.
+Setting: **RPG village square** (RPG Town pack, `--- ENVIRONMENT ---`). Paved/wooden paths run out from a sand
+**plaza** in the middle of the village (`rpgpp_Sand_Arena_Foundation_*`, centre ≈ (68.7, 22, 44)). The fighters come
+in along the paths from two houses at opposite ends of the village and meet on the plaza. The fox crowd stands on the grass
+around the plaza (mostly on the east side, in front of the well and barrels, with two small groups to the west) and keeps the paths
+clear. The referee stands right next to the fighters on the east side.
 Owners: **A/B = Christian** (Elli may take A or B), **C = Daria**.
+
+## What already exists in the scene (Timeline `TL_BoxingShowdown`, Director under `--- SETUP ---`)
+
+| Time | Fighter_Red | Fighter_Blue |
+|---|---|---|
+| 0:00–0:10.5 | `Idle03` at the top-right house (start of the NE path) | `Idle03` at the bottom-left house (start of the SW path) |
+| 0:10.5–0:20.5 | `Run01FWD` along the path: south, a right turn west across the junction, then south onto the plaza | idle |
+| 0:16–0:22 | – | `Run01FWD` along the SW path, bending north onto the plaza |
+| 0:20.1–0:22 | `Victory01` (flex) on the plaza | – |
+| 0:21.7–0:24.5 | `Idle03` | `Dance01` (taunt) |
+| 0:24.5–0:32 | `Idle03`, facing Blue (~2.8 m apart) | `Idle03`, facing Red |
+
+The fighters' Root objects move along the paths through the `Fighter_* Root (path)` tracks (`Fighter_*_Root_PathMove.anim`:
+position, turns and ground height). If a run's timing or route changes, those clips have to be regenerated.
+
+## Shots
 
 | # | Time | Camera (Cinemachine) | What happens | Animation clips | VFX (Daria) | Light / Post (A) |
 |---|---|---|---|---|---|---|
-| 1 | 0:00–0:08 | `CM_Intro_Dolly` – slow dolly over the town rooftops, descending into the square | Town at dusk, lanterns flicker on one by one | Fox crowd `root_Idle` | `VFX_DustMotes` / drifting leaves in the air | Low warm sun + lanterns (Point Lights) animated on via Timeline |
-| 2 | 0:08–0:16 | `CM_Entrance_Red` – low angle, tracks the fighter | Fighter_Red marches in from one street, jumps onto the stage, flexes | `Run01FWD`, `JumpOneTake`, `Victory01` | `VFX_LandingDust` puff on landing | Warm red rim light following |
-| 3 | 0:16–0:24 | `CM_Entrance_Blue` – mirrored angle from the opposite street | Fighter_Blue enters and taunts | `Run01FWD`, `JumpOneTake`, `Dance01` | `VFX_LandingDust` | Cool blue rim light |
-| 4 | 0:24–0:32 | `CM_FaceOff_Red` / `CM_FaceOff_Blue` – alternating over-the-shoulder close-ups, slow push-in | Stare-down; Fox referee walks between them | `Idle03`, referee `root_Walk` | – | **Depth of Field** focus pull, stronger **Vignette** |
-| 5 | 0:32–0:46 | `CM_Brawl_Orbit` – orbiting wide shot | They charge each other and vanish in a cartoon dust ball; fists, stars and sparks pop out | `Run01FWD` → `Attack01`/`Attack02` (mostly hidden) | **`VFX_BrawlCloud`** (big looping smoke ball) + `VFX_HitSparks` + `VFX_Stars` bursts | Camera shake via **Cinemachine Impulse** on bursts |
-| 6 | 0:46–0:56 | `CM_Exchange_Handheld` – quick cuts, slight noise | Cloud clears; trading blows, Blue blocks and gets hit | `Attack01`, `Defense`, `DefenseHit`, `GetHit` | `VFX_PunchImpact` on every hit (Timeline Signal or Activation) | Short **Bloom** flash on hits |
-| 7 | 0:56–1:04 | `CM_FinalPunch_Slow` – dolly travelling with the fist, **slow motion** | Red winds up the final punch, contact in slow-mo | `Attack02` (clip speed 0.3 on Timeline) | Big `VFX_PunchImpact` + shockwave ring | Bloom spike, **Color Adjustments** saturation pop |
-| 8 | 1:04–1:12 | `CM_KO` – low angle on Blue | Blue staggers, dizzy, falls | `Dizzy` → `Die01` | `VFX_KOStars` circling the head | Spotlight narrows onto the loser |
-| 9 | 1:12–1:20 | `CM_Victory_Crane` – crane up and out over the town | Red celebrates, crowd cheers, fade to black → end menu | `Victory01`, crowd `root_Walk` / bounce | `VFX_Confetti` (or fireworks) | Fade out (Volume or UI) |
+| 1 | 0:00–0:10 | `CM_Intro_Dolly` – slow dolly over the village rooftops, descending onto the plaza | Village in late afternoon/dusk, fox crowd idling around the empty plaza, lanterns come on | Crowd `Fox_Idle_Loop` | `VFX_DustMotes` / drifting leaves | Low warm sun + lantern Point Lights animated on via Timeline |
+| 2 | 0:10–0:16 | `CM_Entrance_Red` – low angle, tracking ahead of Red down the NE path (dolly on a spline following the path) | Red sets off from his house and runs toward the square, turning at the junction | `Run01FWD` | `VFX_RunDust` puffs at the feet (optional) | Warm red rim light following Red |
+| 3 | 0:16–0:20 | `CM_Entrance_Blue` – mirrored low tracking shot on the SW path | Blue charges in from the other side of the village | `Run01FWD` | `VFX_RunDust` | Cool blue rim light |
+| 4 | 0:20–0:24.5 | `CM_Arrival_Wide` – wide shot from the west path at fighter height: plaza, crowd and well in the background | Red reaches the plaza and flexes, then Blue arrives and taunts; the crowd reacts | Red `Victory01`, Blue `Dance01`, crowd idle | `VFX_LandingDust` puff as each one stops | – |
+| 5 | 0:24.5–0:32 | `CM_FaceOff_Red` / `CM_FaceOff_Blue` – alternating over-the-shoulder close-ups, slow push-in | Stare-down; Fox referee steps between them | `Idle03`, referee `Fox_Walk_Loop` (needs a short walk-in on the Timeline) | – | **Depth of Field** focus pull (currently off in `VP_TownDusk`), stronger **Vignette** |
+| 6 | 0:32–0:46 | `CM_Brawl_Orbit` – orbiting wide shot around the plaza | They charge each other and vanish in a cartoon dust ball; fists, stars and sparks pop out | `Run01FWD` → `Attack01`/`Attack02` (mostly hidden) | **`VFX_BrawlCloud`** (big looping smoke ball) + `VFX_HitSparks` + `VFX_Stars` bursts | Camera shake via **Cinemachine Impulse** on bursts |
+| 7 | 0:46–0:56 | `CM_Exchange_Handheld` – quick cuts, slight noise | Cloud clears; trading blows, Blue blocks and gets hit | `Attack01`, `Defense`, `DefenseHit`, `GetHit` | `VFX_PunchImpact` on every hit (Timeline Signal or Activation) | Short **Bloom** flash on hits |
+| 8 | 0:56–1:04 | `CM_FinalPunch_Slow` – dolly travelling with the fist, **slow motion** | Red winds up the final punch, contact in slow-mo | `Attack02` (clip speed 0.3 on Timeline) | Big `VFX_PunchImpact` + shockwave ring | Bloom spike, **Color Adjustments** saturation pop |
+| 9 | 1:04–1:12 | `CM_KO` – low angle on Blue | Blue staggers, dizzy, falls on the plaza | `Dizzy` → `Die01` | `VFX_KOStars` circling the head | Spotlight narrows onto the loser |
+| 10 | 1:12–1:20 | `CM_Victory_Crane` – crane up and out over the village | Red celebrates, the foxes cheer and crowd in (some walk toward the plaza), fade to black → end menu | `Victory01`, crowd `Fox_Walk_Loop` / bounce | `VFX_Confetti` (or fireworks) | Fade out (Volume or UI) |
 
 ## Checklist vs. grading
-- Cinemachine: 9+ shots, dolly / orbit / handheld / crane ✅ (min. 2)
-- Timeline: one `TL_BoxingShowdown` driving cameras, animations, activations, signals ✅
-- Particle Systems: DustMotes, LandingDust, BrawlCloud, HitSparks, Stars, PunchImpact, KOStars, Confetti ✅ (min. 2)
-- Post-processing: Bloom, Vignette, Depth of Field, Color Adjustments ✅ (min. 2)
-- Multiple lights: sun, lantern point lights, rim lights, ambient ✅
+- Cinemachine: 10+ shots, dolly / orbit / handheld / crane ✅ (min. 2), still to build
+- Timeline: one `TL_BoxingShowdown` driving cameras, animations, activations, signals (animations up to 0:32 are done)
+- Particle Systems: DustMotes, LandingDust, BrawlCloud, HitSparks, Stars, PunchImpact, KOStars, Confetti (min. 2), still to build
+- Post-processing: Bloom, Vignette, Depth of Field, Color Adjustments (min. 2); `VP_TownDusk` exists, DoF still off
+- Multiple lights: sun, lantern point lights, rim lights, ambient (only the sun exists so far)
 - Length: ~80 s ✅ (min. 60 s)
 
-## Timeline track layout (suggestion)
-1. Cinemachine Track (Main Camera brain) – all CM shots
-2. Animation Track – Fighter_Red
-3. Animation Track – Fighter_Blue
-4. Animation Track – Referee / Crowd
-5. Activation Tracks – VFX objects (one per effect)
-6. Animation Track – lights (intensity/color)
-7. Signal Track – impulse shakes / one-shot effects
+## Timeline track layout
+1. Cinemachine Track (Main Camera brain): all CM shots
+2. Animation Track: Fighter_Red ✅
+3. Animation Track: Fighter_Red Root (path) ✅
+4. Animation Track: Fighter_Blue ✅
+5. Animation Track: Fighter_Blue Root (path) ✅
+6. Animation Track: Fox_Referee (walk-in for shot 5, crowd cheer for shot 10)
+7. Activation Tracks: VFX objects (one per effect)
+8. Animation Track: lights (intensity/color)
+9. Signal Track: impulse shakes / one-shot effects
