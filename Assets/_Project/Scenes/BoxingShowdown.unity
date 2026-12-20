@@ -2371,8 +2371,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 1461221493}
     m_Modifications:
     - target: {fileID: 5030645071554350878, guid: c785e07ed85414071b3a795351504e7e, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c3c8d7bdbd19447cfbea70be5c8edc03, type: 2}
+    - target: {fileID: 5030645071554350878, guid: c785e07ed85414071b3a795351504e7e, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'lowerarm_l'\n\tTransform 'root'\n\tTransform 'neck_01'\n\tTransform 'clavicle_l'\n\tTransform 'ball_l'\n\tTransform 'hand_l'\n\tTransform 'spine_02'\n\tTransform 'upperarm_r'\n\tTransform 'upperarm_l'\n\tTransform 'thigh_l'\n\tand more ..."
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5030645071561653432, guid: c785e07ed85414071b3a795351504e7e, type: 3}
       propertyPath: m_Name
@@ -7669,7 +7673,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 1000
-  field of view: 40
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -7695,8 +7699,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522811750}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.01749764, y: 0.7186584, z: -0.018095681, w: 0.69490755}
-  m_LocalPosition: {x: 62.8, y: 23.4, z: 44.2}
+  m_LocalRotation: {x: -0.020736491, y: 0.97459537, z: -0.19838373, w: -0.101871684}
+  m_LocalPosition: {x: 78, y: 42, z: 88}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12103,8 +12107,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 871055897}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.038682967, y: 0.06302041, z: -0.002444515, w: 0.9972593}
-  m_LocalPosition: {x: 67.3646, y: 23.818161, z: 39.896942}
+  m_LocalRotation: {x: -0.012878101, y: 0.21665603, z: 0.0028582618, w: 0.9761589}
+  m_LocalPosition: {x: 58.113045, y: 24.007488, z: 27.390257}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12975,8 +12979,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 928483631}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0006587313, y: 0.9954809, z: 0.094706915, w: -0.006924038}
-  m_LocalPosition: {x: 68.67453, y: 22.518162, z: 47.248413}
+  m_LocalRotation: {x: 0.04312235, y: 0.88632905, z: 0.08432245, w: -0.4532671}
+  m_LocalPosition: {x: 64.79439, y: 22.707489, z: 30.724878}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14167,8 +14171,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006322104}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0013025937, y: 0.9986097, z: 0.030045284, w: -0.043294076}
-  m_LocalPosition: {x: 68.28211, y: 23.675827, z: 48.081085}
+  m_LocalRotation: {x: 0.0051094713, y: 0.9472635, z: 0.015122307, w: -0.32005796}
+  m_LocalPosition: {x: 84.117065, y: 24.12649, z: 69.730095}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14612,8 +14616,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 275328857}
     m_Modifications:
     - target: {fileID: 5762902411660218455, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c3c8d7bdbd19447cfbea70be5c8edc03, type: 2}
+    - target: {fileID: 5762902411660218455, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'lowerarm_l'\n\tTransform 'root'\n\tTransform 'neck_01'\n\tTransform 'clavicle_l'\n\tTransform 'ball_l'\n\tTransform 'hand_l'\n\tTransform 'spine_02'\n\tTransform 'upperarm_r'\n\tTransform 'upperarm_l'\n\tTransform 'thigh_l'\n\tand more ..."
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5762902411667128209, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14697,8 +14705,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1062372023}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0048814267, y: 0.9911467, z: -0.12710454, w: -0.038064804}
-  m_LocalPosition: {x: 69.2, y: 24.6, z: 50.5}
+  m_LocalRotation: {x: -0.020736499, y: 0.97459537, z: -0.1983838, w: -0.10187171}
+  m_LocalPosition: {x: 78, y: 42, z: 88}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21448,8 +21456,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590034006}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058126986, y: -0.040662535, z: -0.0023695664, w: 0.99747795}
-  m_LocalPosition: {x: 69.24801, y: 22.575827, z: 41.138676}
+  m_LocalRotation: {x: -0.058081266, y: 0.05673368, z: 0.0033060971, w: 0.996693}
+  m_LocalPosition: {x: 83.71801, y: 23.02649, z: 62.732185}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
