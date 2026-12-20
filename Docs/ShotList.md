@@ -50,8 +50,9 @@ moments by its own Activation track (`VFX_*`). Put the particle system inside th
 - Cinemachine: 10+ shots, dolly / orbit / handheld / crane ✅ (min. 2), still to build
 - Timeline: one `TL_BoxingShowdown` driving cameras, animations, activations, signals (animations up to 0:32 are done)
 - Particle Systems: DustMotes, LandingDust, BrawlCloud, HitSparks, Stars, PunchImpact, KOStars, Confetti (min. 2), still to build
-- Post-processing: Bloom, Vignette, Depth of Field, Color Adjustments (min. 2); `VP_TownDusk` exists, DoF still off
-- Multiple lights: sun, lantern point lights, rim lights, ambient (only the sun exists so far)
+- Post-processing ✅: `VP_TownDusk` base grade (now enabled on Main Camera) + Timeline-animated volumes under `--- LIGHTING --- / PostFX`: face-off/KO focus (Gaussian DoF + vignette), hit flashes (Bloom, exposure, chromatic aberration), slow-mo colour pop, fade to black 78.3–80
+- Multiple lights ✅: warmer sun, 4 plaza lanterns that switch on one after another at 2–8 s (`LIGHT Lanterns` track), red/blue rim lights following the fighters
+- Camera shake ✅: Cinemachine Impulse (`FX_Impulse`) fired by the `FX Camera shake` Signal track on every hit, big one on the slow-mo punch
 - Length: ~80 s ✅ (min. 60 s)
 
 ## Timeline track layout
