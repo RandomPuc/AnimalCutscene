@@ -2830,6 +2830,8 @@ PlayableDirector:
     value: {fileID: 0}
   - key: {fileID: -4435227631408430747, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
     value: {fileID: 0}
+  - key: {fileID: 5637834241210955487, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
+    value: {fileID: 1925842178}
   m_ExposedReferences:
     m_References:
     - 35c8ae27cefb4feba2a538742a0ffe29: {fileID: 623354254}
@@ -8834,7 +8836,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 1000
-  field of view: 40
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -8860,8 +8862,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522811750}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0024067624, y: 0.99165493, z: 0.01871427, w: 0.12753251}
-  m_LocalPosition: {x: 67.96521, y: 22.879072, z: 47.000683}
+  m_LocalRotation: {x: -0.004881425, y: 0.9911467, z: -0.12710454, w: -0.038064793}
+  m_LocalPosition: {x: 69.2, y: 24.6, z: 50.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15044,8 +15046,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 928483631}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.014150725, y: 0.9843304, z: 0.093646094, w: -0.14874072}
-  m_LocalPosition: {x: 70.051834, y: 22.549292, z: 47.702377}
+  m_LocalRotation: {x: 0.04312235, y: 0.88632905, z: 0.08432246, w: -0.45326704}
+  m_LocalPosition: {x: 64.79439, y: 22.707489, z: 30.724878}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28146,8 +28148,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1806849633}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06737945, y: 0.74003, z: -0.07498439, w: 0.66497594}
-  m_LocalPosition: {x: 62.784145, y: 24.224707, z: 44.639206}
+  m_LocalRotation: {x: 0.038968924, y: -0.66746306, z: 0.03501669, w: 0.7427977}
+  m_LocalPosition: {x: 74.71584, y: 23.627464, z: 43.360798}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30367,6 +30369,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1925842177}
+  - component: {fileID: 1925842179}
+  - component: {fileID: 1925842178}
   m_Layer: 0
   m_Name: Crowd
   m_TagString: Untagged
@@ -30408,6 +30412,58 @@ Transform:
   - {fileID: 767351277}
   m_Father: {fileID: 2112792787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1925842178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925842176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: d2315f8c568a8421fa985ac0af4a9db8, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1925842179}
+          m_TargetAssemblyTypeName: CrowdCheer, Assembly-CSharp
+          m_MethodName: StartCheer
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1925842179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925842176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b253c01cea60e46578f37e25f8f10a1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrowdCheer
+  center: {fileID: 147470273}
+  walkers: 6
+  walkDistance: 1.6
+  minDistance: 4
+  walkSpeed: 0.8
+  hopHeight: 0.28
+  hopPeriod: {x: 0.42, y: 0.6}
+  walkState: Fox_Walk_Loop
+  idleState: Fox_Idle_Loop
+  skipName: Fox_Referee
 --- !u!1001 &1933863904
 PrefabInstance:
   m_ObjectHideFlags: 0

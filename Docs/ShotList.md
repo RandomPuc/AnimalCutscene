@@ -61,7 +61,7 @@ moments by its own Activation track (`VFX_*`). Put the particle system inside th
 3. Animation Track: Fighter_Red Root (path) ✅
 4. Animation Track: Fighter_Blue ✅
 5. Animation Track: Fighter_Blue Root (path) ✅
-6. Animation Tracks: Fox_Referee + Fox_Referee Root (walk-in) ✅ (crowd cheer for shot 10 still to do)
+6. Animation Tracks: Fox_Referee + Fox_Referee Root (walk-in) ✅; crowd cheer via `FX Crowd cheer` Signal (72.3 s) → `CrowdCheer` on Crowd ✅ (Play mode only)
 7. Activation Tracks: VFX objects (one per effect) ✅ (empty slots)
 8. Animation Track: lights (intensity/color)
 9. Signal Track: impulse shakes / one-shot effects
