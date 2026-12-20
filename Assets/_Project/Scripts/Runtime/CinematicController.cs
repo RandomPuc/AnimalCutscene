@@ -1,0 +1,226 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Playables;
+
+namespace AnimalCutscene
+{
+    /// <summary>
+    /// Shows a start screen, plays the cinematic Timeline and offers Replay / Quit at the end.
+    /// Setup: add this component to a "CinematicController" GameObject and assign the scene's
+    /// PlayableDirector. Turn OFF "Play On Awake" on the PlayableDirector.
+    /// Keys: Enter/Space = play, R = replay, Esc = skip to end screen (or quit from a menu).
+    /// </summary>
+    public class CinematicController : MonoBehaviour
+    {
+        private enum State { StartMenu, Playing, EndMenu }
+
+        [Header("References")]
+        [SerializeField] private PlayableDirector director;
+
+        [Header("Texts")]
+        [SerializeField] private string title = "Boxing Showdown";
+        [SerializeField] private string subtitle = "An AnimalCut cinematic";
+        [SerializeField] private string endTitle = "K.O.!";
+
+        [Header("Behaviour")]
+        [Tooltip("Skip the start menu and play immediately (useful while testing in the editor).")]
+        [SerializeField] private bool playImmediately = false;
+        [Tooltip("Hide the mouse cursor while the cinematic is playing.")]
+        [SerializeField] private bool hideCursorWhilePlaying = true;
+
+        private State state = State.StartMenu;
+        private GUIStyle titleStyle;
+        private GUIStyle subtitleStyle;
+        private GUIStyle buttonStyle;
+        private Texture2D overlayTexture;
+
+        private void Awake()
+        {
+            if (director == null)
+            {
+                director = FindAnyObjectByType<PlayableDirector>();
+            }
+
+            if (director == null)
+            {
+                Debug.LogError("CinematicController: no PlayableDirector assigned or found in the scene.", this);
+                enabled = false;
+                return;
+            }
+
+            director.playOnAwake = false;
+            director.extrapolationMode = DirectorWrapMode.None;
+            director.stopped += OnDirectorStopped;
+        }
+
+        private void Start()
+        {
+            if (playImmediately)
+            {
+                PlayCinematic();
+            }
+            else
+            {
+                ShowStartMenu();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (director != null)
+            {
+                director.stopped -= OnDirectorStopped;
+            }
+        }
+
+        private void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null)
+            {
+                return;
+            }
+
+            if (state != State.Playing &&
+                (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+            {
+                PlayCinematic();
+            }
+            else if (keyboard.rKey.wasPressedThisFrame)
+            {
+                PlayCinematic();
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                if (state == State.Playing)
+                {
+                    director.Stop();
+                    OnDirectorStopped(director); // make sure the end menu shows even without a Timeline asset
+                }
+                else
+                {
+                    QuitApplication();
+                }
+            }
+        }
+
+        /// <summary>Starts (or restarts) the cinematic from the beginning.</summary>
+        public void PlayCinematic()
+        {
+            // Stop first: if it was playing, Stop() fires OnDirectorStopped, so set the state afterwards.
+            director.Stop();
+
+            state = State.Playing;
+            Time.timeScale = 1f;
+            SetCursorVisible(!hideCursorWhilePlaying);
+
+            director.time = 0d;
+            director.Evaluate();
+            director.Play();
+        }
+
+        public void QuitApplication()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        private void ShowStartMenu()
+        {
+            state = State.StartMenu;
+            SetCursorVisible(true);
+
+            // Show the first frame of the cinematic behind the menu.
+            director.time = 0d;
+            director.Evaluate();
+        }
+
+        private void OnDirectorStopped(PlayableDirector stoppedDirector)
+        {
+            if (state != State.Playing)
+            {
+                return;
+            }
+
+            state = State.EndMenu;
+            Time.timeScale = 1f;
+            SetCursorVisible(true);
+        }
+
+        private static void SetCursorVisible(bool visible)
+        {
+            Cursor.visible = visible;
+            Cursor.lockState = visible ? CursorLockMode.None : CursorLockMode.Locked;
+        }
+
+        // ---------- Simple menu UI (IMGUI, needs no Canvas setup) ----------
+
+        private void OnGUI()
+        {
+            if (state == State.Playing)
+            {
+                return;
+            }
+
+            EnsureStyles();
+
+            float scale = Screen.height / 1080f;
+            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), overlayTexture);
+
+            titleStyle.fontSize = Mathf.RoundToInt(110 * scale);
+            subtitleStyle.fontSize = Mathf.RoundToInt(36 * scale);
+            buttonStyle.fontSize = Mathf.RoundToInt(40 * scale);
+
+            float centerX = Screen.width * 0.5f;
+            float buttonWidth = 380f * scale;
+            float buttonHeight = 80f * scale;
+            float spacing = 24f * scale;
+            float y = Screen.height * 0.28f;
+
+            bool isStart = state == State.StartMenu;
+            GUI.Label(new Rect(0f, y, Screen.width, 140f * scale), isStart ? title : endTitle, titleStyle);
+            y += 140f * scale;
+            GUI.Label(new Rect(0f, y, Screen.width, 60f * scale), isStart ? subtitle : "Thanks for watching!", subtitleStyle);
+            y += 120f * scale;
+
+            if (GUI.Button(new Rect(centerX - buttonWidth * 0.5f, y, buttonWidth, buttonHeight),
+                    isStart ? "Play" : "Replay", buttonStyle))
+            {
+                PlayCinematic();
+            }
+
+            y += buttonHeight + spacing;
+            if (GUI.Button(new Rect(centerX - buttonWidth * 0.5f, y, buttonWidth, buttonHeight), "Quit", buttonStyle))
+            {
+                QuitApplication();
+            }
+        }
+
+        private void EnsureStyles()
+        {
+            if (titleStyle != null)
+            {
+                return;
+            }
+
+            overlayTexture = new Texture2D(1, 1);
+            overlayTexture.SetPixel(0, 0, new Color(0f, 0f, 0f, 0.55f));
+            overlayTexture.Apply();
+
+            titleStyle = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontStyle = FontStyle.Bold
+            };
+            titleStyle.normal.textColor = new Color(1f, 0.85f, 0.2f);
+
+            subtitleStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            subtitleStyle.normal.textColor = Color.white;
+
+            buttonStyle = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold };
+        }
+    }
+}
