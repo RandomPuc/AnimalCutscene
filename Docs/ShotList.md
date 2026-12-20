@@ -31,7 +31,7 @@ position, turns and ground height). If a run's timing or route changes, those cl
 | 2 | 0:10–0:16 | `CM_Entrance_Red` – low angle, tracking ahead of Red down the NE path (dolly on a spline following the path) | Red sets off from his house and runs toward the square, turning at the junction | `Run01FWD` | `VFX_RunDust` puffs at the feet (optional) | Warm red rim light following Red |
 | 3 | 0:16–0:20 | `CM_Entrance_Blue` – mirrored low tracking shot on the SW path | Blue charges in from the other side of the village | `Run01FWD` | `VFX_RunDust` | Cool blue rim light |
 | 4 | 0:20–0:24.5 | `CM_Arrival_Wide` – wide shot from the west path at fighter height: plaza, crowd and well in the background | Red reaches the plaza and flexes, then Blue arrives and taunts; the crowd reacts | Red `Victory01`, Blue `Dance01`, crowd idle | `VFX_LandingDust` puff as each one stops | – |
-| 5 | 0:24.5–0:32 | `CM_FaceOff_Red` / `CM_FaceOff_Blue` – alternating over-the-shoulder close-ups, slow push-in | Stare-down; Fox referee steps between them | `Idle03`, referee `Fox_Walk_Loop` (needs a short walk-in on the Timeline) | – | **Depth of Field** focus pull (currently off in `VP_TownDusk`), stronger **Vignette** |
+| 5 | 0:24.5–0:32 | `CM_FaceOff_Profile` (24.5–27.5, side-on two-shot) → `CM_FaceOff_Red` / `CM_FaceOff_Blue` over-the-shoulder close-ups | Stare-down; Fox referee walks in from the crowd (25–27.8) and stops between them | `Idle03`, referee `Fox_Walk_Loop` ✅ | – | **Depth of Field** focus pull (currently off in `VP_TownDusk`), stronger **Vignette** |
 | 6 | 0:32–0:46 | `CM_Brawl_Orbit` – orbiting wide shot around the plaza | They charge each other and vanish in a cartoon dust ball; fists, stars and sparks pop out | `Run01FWD` → `Attack01`/`Attack02` (mostly hidden) | **`VFX_BrawlCloud`** (big looping smoke ball) + `VFX_HitSparks` + `VFX_Stars` bursts | Camera shake via **Cinemachine Impulse** on bursts |
 | 7 | 0:46–0:56 | `CM_Exchange_Handheld` – quick cuts, slight noise | Cloud clears; trading blows, Blue blocks and gets hit | `Attack01`, `Defense`, `DefenseHit`, `GetHit` | `VFX_PunchImpact` on every hit (Timeline Signal or Activation) | Short **Bloom** flash on hits |
 | 8 | 0:56–1:04 | `CM_FinalPunch_Slow` – dolly travelling with the fist, **slow motion** | Red winds up the final punch, contact in slow-mo | `Attack02` (clip speed 0.3 on Timeline) | Big `VFX_PunchImpact` + shockwave ring | Bloom spike, **Color Adjustments** saturation pop |
@@ -52,7 +52,7 @@ position, turns and ground height). If a run's timing or route changes, those cl
 3. Animation Track: Fighter_Red Root (path) ✅
 4. Animation Track: Fighter_Blue ✅
 5. Animation Track: Fighter_Blue Root (path) ✅
-6. Animation Track: Fox_Referee (walk-in for shot 5, crowd cheer for shot 10)
+6. Animation Tracks: Fox_Referee + Fox_Referee Root (walk-in) ✅ (crowd cheer for shot 10 still to do)
 7. Activation Tracks: VFX objects (one per effect)
 8. Animation Track: lights (intensity/color)
 9. Signal Track: impulse shakes / one-shot effects
