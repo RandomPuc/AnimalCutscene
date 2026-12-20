@@ -13,7 +13,7 @@ Owners: **A/B = Christian** (Elli may take A or B), **C = Daria**.
 
 | Time | Fighter_Red | Fighter_Blue |
 |---|---|---|
-| 0:00–0:10.5 | `Idle03` at the top-right house (start of the NE path) | `Idle03` at the bottom-left house (start of the SW path) |
+| 0:00–0:10.5 | `Idle03` at the top-right house (start of the NE path) | Warm-up at the bottom-left house (start of the SW path): `JumpOneTake` ×2, `Dance01`, `JumpOneTake` ×2, `Dance01`, `Victory01`, then `Idle03` from 8.4 s |
 | 0:10.5–0:20.5 | `Run01FWD` along the path: south, a right turn west across the junction, then south onto the plaza | idle |
 | 0:16–0:22 | – | `Run01FWD` along the SW path, bending north onto the plaza |
 | 0:20.1–0:22 | `Victory01` (flex) on the plaza | – |
