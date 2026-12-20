@@ -1621,7 +1621,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.62, b: 0.28, a: 1}
-  m_Intensity: 3
+  m_Intensity: 0
   m_Range: 7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -2818,6 +2818,10 @@ PlayableDirector:
     value: {fileID: 143523300}
   - key: {fileID: -1201432888632124386, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
     value: {fileID: 2043199080}
+  - key: {fileID: 2092167950711955948, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: -8914680988708086537, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
+    value: {fileID: 0}
   m_ExposedReferences:
     m_References:
     - 35c8ae27cefb4feba2a538742a0ffe29: {fileID: 623354254}
@@ -7754,7 +7758,7 @@ MonoBehaviour:
   m_IsGlobal: 1
   priority: 10
   blendDistance: 0
-  weight: 1
+  weight: 0
   sharedProfile: {fileID: 11400000, guid: 1d661b9d3ba5c44e1aea4fd2d92831bd, type: 2}
 --- !u!1001 &474849596
 PrefabInstance:
@@ -12655,7 +12659,7 @@ Transform:
   m_GameObject: {fileID: 767351276}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: -0.7071068}
-  m_LocalPosition: {x: 72.52128, y: 21.627378, z: 44}
+  m_LocalPosition: {x: 73.6, y: 21.613997, z: 44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13107,7 +13111,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.62, b: 0.28, a: 1}
-  m_Intensity: 3
+  m_Intensity: 0
   m_Range: 7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -15289,7 +15293,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.62, b: 0.28, a: 1}
-  m_Intensity: 3
+  m_Intensity: 0
   m_Range: 7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -17002,15 +17006,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5762902411667128209, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5762902411667128209, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.000000007450579
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5762902411667128209, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5762902411667128209, guid: 6c2800cb257834bb6b4a3a75f3a21e4a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -17139,7 +17143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineSplineDolly
   m_SplineSettings:
     Spline: {fileID: 1843019268}
-    Position: 1
+    Position: 0
     Units: 1
   SplineOffset: {x: 0, y: 0, z: 0}
   CameraRotation: 0
@@ -19778,7 +19782,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.3, g: 0.55, b: 1, a: 1}
-  m_Intensity: 4
+  m_Intensity: 0
   m_Range: 4.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -21525,7 +21529,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.3, b: 0.22, a: 1}
-  m_Intensity: 4
+  m_Intensity: 0
   m_Range: 4.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
@@ -24580,8 +24584,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1590034006}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058126982, y: -0.04066255, z: -0.0023695668, w: 0.99747795}
-  m_LocalPosition: {x: 69.24801, y: 22.575827, z: 41.138676}
+  m_LocalRotation: {x: -0.058081266, y: 0.05673367, z: 0.0033060962, w: 0.996693}
+  m_LocalPosition: {x: 83.71801, y: 23.02649, z: 62.732185}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25452,7 +25456,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.62, b: 0.28, a: 1}
-  m_Intensity: 3
+  m_Intensity: 0
   m_Range: 7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
