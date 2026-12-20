@@ -24,7 +24,7 @@ The fighters' Root objects move along the paths through the `Fighter_* Root (pat
 position, turns and ground height). If a run's timing or route changes, those clips have to be regenerated.
 
 ## Fight (0:32–1:20) – built on the Timeline
-Charge (32–32.85) → brawl with different attack/defense chains per fighter (to 46) → exchange with matched hits and reactions (46–56) →
+Charge (32–32.85) → brawl of single alternating hits with pauses, one every 1.35 s (to 46) → exchange of six hits with pauses, each with a matching reaction (46–56) →
 Red `Attack02` and Blue `GetHit` at 0.3× speed, Blue knocked back 1.1 m (57–59.8) → Blue `Dizzy` → `Die01` (67.5, held) → Red `Victory01` + `Dance01` (72–80).
 The referee steps back east at 32–34.8. The Director holds its last frame at the end. Cameras: `CM_Brawl_Orbit` (half circle), `CM_Exchange_Handheld_A/B` (handheld noise),
 `CM_FinalPunch_Slow` (push-in), `CM_KO`, `CM_Victory_Crane`.
