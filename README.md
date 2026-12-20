@@ -65,9 +65,9 @@ Keys: **Enter/Space** play · **R** replay · **Esc** skip to end / quit.
 ## Team
 | Role | Owner | Area |
 |---|---|---|
-| A | TBD | Environment, lighting, post-processing |
-| B | TBD | Characters, animation, Cinemachine, Timeline |
-| C | TBD | Particle effects and their Timeline tracks |
+| A | Christian (Elli may take over) | Environment, lighting, post-processing |
+| B | Christian (Elli may take over) | Characters, animation, Cinemachine, Timeline |
+| C | Daria | Particle effects and their Timeline tracks |
 
 ## Git workflow
 - Install Git LFS once (`brew install git-lfs && git lfs install`): models and textures go through LFS.
