@@ -1,4 +1,4 @@
-# Team Briefing – Boxing Showdown (for Daria & Elli)
+# Team Briefing – Boxing Showdown (for Daria & Eliana)
 
 **Deadline: Wednesday 23 Dec, 24:00** (ZIP upload on Moodle)
 Repository: https://github.com/RandomPuc/AnimalCutscene · Unity **6000.6.8f1** (URP) · Scene: `Assets/_Project/Scenes/BoxingShowdown.unity`
