@@ -65,4 +65,4 @@ moments by its own Activation track (`VFX_*`). Put the particle system inside th
 7. Activation Tracks: VFX objects (one per effect) ✅ (empty slots)
 8. Animation Track: lights (intensity/color)
 9. Signal Track: impulse shakes / one-shot effects ✅
-10. Audio Tracks ✅: `AUDIO Music` (epic-dramatic, starts 4.65 s so its drop lands on the charge at 32 s; dips during slow-mo; fades out 78.3–80) and `AUDIO SFX` (punch on every hit cue, KO thud, crowd cheer from 72.3 s). All audio is free, no credits needed.
+10. Audio Tracks ✅: `AUDIO Music` (stomp-rap: extra build-up 0–13 s, its drop on the charge at 32 s, a second copy cut so the drop lands on the slow-mo punch at 58.2 s, then mechanical-chimes from its 58 s mark for the KO/victory 64–80 s, fade out 78.3–80) and `AUDIO SFX` (punch on every hit cue, KO thud, crowd cheer from 72.3 s). All audio is free, no credits needed.
