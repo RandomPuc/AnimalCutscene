@@ -27,7 +27,7 @@ public class CrowdCheer : MonoBehaviour
     class Fox
     {
         public Transform t; public Animator anim;
-        public Vector3 basePos, target; public Quaternion baseRot;
+        public Vector3 basePos, target, origin; public Quaternion baseRot;
         public bool walker, walking; public float delay, period, phase, height;
     }
 
@@ -50,7 +50,7 @@ public class CrowdCheer : MonoBehaviour
             var f = new Fox
             {
                 t = m.transform, anim = m.GetComponent<Animator>(),
-                basePos = m.transform.position, baseRot = m.transform.rotation,
+                basePos = m.transform.position, origin = m.transform.position, baseRot = m.transform.rotation,
                 walker = i < walkers,
                 delay = (float)rng.NextDouble() * 0.6f,
                 period = Mathf.Lerp(hopPeriod.x, hopPeriod.y, (float)rng.NextDouble()),
@@ -69,6 +69,19 @@ public class CrowdCheer : MonoBehaviour
             }
             foxes.Add(f);
         }
+    }
+
+    /// <summary>Puts every fox back where it stood before the cheer (used on replay).</summary>
+    public void ResetCheer()
+    {
+        foreach (var f in foxes)
+        {
+            if (f.t == null) continue;
+            f.t.SetPositionAndRotation(f.origin, f.baseRot);
+            if (f.anim) f.anim.Play(idleState, 0, f.phase);
+        }
+        foxes.Clear();
+        startTime = -1f;
     }
 
     static float Flat(Vector3 v) { v.y = 0f; return v.sqrMagnitude; }

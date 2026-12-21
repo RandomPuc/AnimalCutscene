@@ -33,6 +33,8 @@ The 80-second cinematic plays from start to end: two fighters (Red and Blue) run
 
 ## 2. Missing VFX
 
+> **Update (branch `test/complete-submission`):** placeholder particle systems now exist for all five slots (`Assets/_Project/VFX/Prefabs/VFX_*.prefab`), so the 2-particle-system requirement is covered. Daria: improve or replace them. Keep the prefab names, or delete the placeholder child under the slot and drop yours in.
+
 **Required (graded): at least 2 Particle Systems.** All five slots below are already switched on and off by the Timeline. Each one only needs a Particle System inside it. Priority 1 + 2 are enough to pass. Everything else is a bonus.
 
 | Prio | Slot | What it shows |

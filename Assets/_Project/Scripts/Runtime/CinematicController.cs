@@ -49,7 +49,8 @@ namespace AnimalCutscene
             }
 
             director.playOnAwake = false;
-            director.extrapolationMode = DirectorWrapMode.None;
+            // Hold keeps the last frame on screen behind the end menu (with None the scene would snap back to its edit pose).
+            director.extrapolationMode = DirectorWrapMode.Hold;
             director.stopped += OnDirectorStopped;
         }
 
@@ -75,6 +76,12 @@ namespace AnimalCutscene
 
         private void Update()
         {
+            // With Hold extrapolation the director never stops by itself, so detect the end here.
+            if (state == State.Playing && director.time >= director.duration - 0.01)
+            {
+                ShowEndMenu();
+            }
+
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null)
             {
@@ -94,8 +101,10 @@ namespace AnimalCutscene
             {
                 if (state == State.Playing)
                 {
-                    director.Stop();
-                    OnDirectorStopped(director); // make sure the end menu shows even without a Timeline asset
+                    // Skip: jump to the last frame and show the end menu.
+                    director.time = director.duration;
+                    director.Evaluate();
+                    ShowEndMenu();
                 }
                 else
                 {
@@ -113,6 +122,12 @@ namespace AnimalCutscene
             state = State.Playing;
             Time.timeScale = 1f;
             SetCursorVisible(!hideCursorWhilePlaying);
+
+            // Put scripted crowd behaviour back to its start state so a replay looks the same.
+            foreach (CrowdCheer cheer in FindObjectsByType<CrowdCheer>(FindObjectsSortMode.None))
+            {
+                cheer.ResetCheer();
+            }
 
             director.time = 0d;
             director.Evaluate();
@@ -145,6 +160,11 @@ namespace AnimalCutscene
                 return;
             }
 
+            ShowEndMenu();
+        }
+
+        private void ShowEndMenu()
+        {
             state = State.EndMenu;
             Time.timeScale = 1f;
             SetCursorVisible(true);
