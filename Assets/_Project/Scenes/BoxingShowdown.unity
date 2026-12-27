@@ -2828,9 +2828,9 @@ PlayableDirector:
   - key: {fileID: 0}
     value: {fileID: 0}
   - key: {fileID: 1091062899006112180, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 1384615064}
   - key: {fileID: -4435227631408430747, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 1242950993}
   - key: {fileID: 5637834241210955487, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
     value: {fileID: 1925842178}
   - key: {fileID: 3919481416425882766, guid: b544ae15d29bc430691fb13e6f9ccdd8, type: 2}
@@ -3489,8 +3489,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 208623249}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06748683, y: 0.91452956, z: -0.17136456, w: 0.36016023}
-  m_LocalPosition: {x: 65.20329, y: 25.085644, z: 48.669273}
+  m_LocalRotation: {x: 0.044191904, y: 0.95478135, z: -0.22930841, w: 0.18400377}
+  m_LocalPosition: {x: 67.14072, y: 25.339428, z: 49.003307}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8808,7 +8808,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 1000
-  field of view: 45
+  field of view: 50
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -8834,8 +8834,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522811750}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06748682, y: 0.91452956, z: -0.17136456, w: 0.36016023}
-  m_LocalPosition: {x: 0.14311218, y: 28.976154, z: 53.470192}
+  m_LocalRotation: {x: -0.004881425, y: 0.9911467, z: -0.12710454, w: -0.038064793}
+  m_LocalPosition: {x: 4.1398163, y: 28.49051, z: 55.30092}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12556,8 +12556,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalCutscene.CinematicController
   director: {fileID: 148926505}
   title: Boxing Showdown
-  subtitle: An AnimalCut cinematic
+  subtitle: 
+  startHint: Press Enter to start
   endTitle: K.O.!
+  endSubtitle: Thanks for watching!
+  endHint: Press Enter to watch again
+  credits: "Christian Purcariu  \xB7  Daria Sifer  \xB7  Eliana Talotta"
   playImmediately: 0
   hideCursorWhilePlaying: 1
 --- !u!1001 &761747416
@@ -14233,8 +14237,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 871055897}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.044593178, y: 0.15322001, z: -0.0069214297, w: 0.9871612}
-  m_LocalPosition: {x: 66.65399, y: 23.82105, z: 40.394764}
+  m_LocalRotation: {x: 0.06649856, y: 0.15749209, z: -0.010630094, w: 0.98522145}
+  m_LocalPosition: {x: 66.60371, y: 24.088198, z: 39.925465}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15175,7 +15179,7 @@ Transform:
   m_GameObject: {fileID: 928483631}
   serializedVersion: 2
   m_LocalRotation: {x: 0.014150725, y: 0.9843304, z: 0.093646094, w: -0.14874072}
-  m_LocalPosition: {x: 69.98493, y: 22.521051, z: 47.077938}
+  m_LocalPosition: {x: 69.93465, y: 22.788198, z: 46.60864}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15963,53 +15967,53 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -0.4422565
+        z: -0.40521103
       TangentOut:
         x: 0
         y: 0
-        z: 0.4422565
+        z: 0.40521103
       Rotation:
         value:
-          x: -0.33352962
-          y: -0.30209908
-          z: -0.11375549
-          w: 0.8857505
+          x: -0.39024326
+          y: -0.048098363
+          z: -0.20037493
+          w: 0.8973554
     - Position:
-        x: 64.78485
-        y: 25.780933
-        z: 49.232204
+        x: 67.1
+        y: 25.78
+        z: 49.4
       TangentIn:
         x: -0
         y: -0
-        z: -1.6036708
+        z: -1.4997814
       TangentOut:
         x: 0
         y: 0
-        z: 1.9345597
+        z: 1.9552872
       Rotation:
         value:
-          x: -0.37622023
-          y: -0.28645706
-          z: -0.13174292
-          w: 0.8712317
+          x: -0.38633788
+          y: -0.15166795
+          z: -0.1940452
+          w: 0.888868
     - Position:
-        x: 62.618675
-        y: 30.896648
-        z: 52.481464
+        x: 65
+        y: 30.9
+        z: 53.5
       TangentIn:
         x: -0
         y: -0
-        z: -0.643588
+        z: -0.6887261
       TangentOut:
         x: 0
         y: 0
-        z: 0.643588
+        z: 0.6887261
       Rotation:
         value:
-          x: -0.42438465
-          y: -0.25973916
-          z: -0.12849347
-          w: 0.8578594
+          x: -0.39017805
+          y: -0.22385322
+          z: -0.11723146
+          w: 0.8853856
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -16650,8 +16654,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006322104}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0013374196, y: 0.998571, z: 0.030397888, w: -0.043934274}
-  m_LocalPosition: {x: 68.28211, y: 23.675827, z: 48.081085}
+  m_LocalRotation: {x: 0.002153052, y: 0.9977944, z: 0.051760025, w: -0.04150507}
+  m_LocalPosition: {x: 68.21521, y: 23.718128, z: 47.456646}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19920,6 +19924,7 @@ GameObject:
   - component: {fileID: 1242950990}
   - component: {fileID: 1242950992}
   - component: {fileID: 1242950991}
+  - component: {fileID: 1242950993}
   m_Layer: 0
   m_Name: Rim_Light
   m_TagString: Untagged
@@ -20036,6 +20041,28 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!95 &1242950993
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242950989}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1254340584
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21770,6 +21797,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4607489187838822, guid: 00e2e59cbc04eab4a982218df54ce70b, type: 3}
   m_PrefabInstance: {fileID: 1359241910}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1367861052 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5030645071562137964, guid: c785e07ed85414071b3a795351504e7e, type: 3}
+  m_PrefabInstance: {fileID: 156032222}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1367870116 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2356429864829628457, guid: ea31aeb36ab835d429489439e57ac400, type: 3}
@@ -21859,6 +21891,7 @@ GameObject:
   - component: {fileID: 1384615061}
   - component: {fileID: 1384615063}
   - component: {fileID: 1384615062}
+  - component: {fileID: 1384615064}
   m_Layer: 0
   m_Name: Rim_Light
   m_TagString: Untagged
@@ -21975,6 +22008,28 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!95 &1384615064
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384615060}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1385883113
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24980,7 +25035,7 @@ Transform:
   m_GameObject: {fileID: 1590034006}
   serializedVersion: 2
   m_LocalRotation: {x: -0.058126982, y: -0.04066255, z: -0.0023695668, w: 0.99747795}
-  m_LocalPosition: {x: 69.24801, y: 22.575827, z: 41.138676}
+  m_LocalPosition: {x: 69.18111, y: 22.618128, z: 40.514236}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32446,6 +32501,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2033232411}
+  - component: {fileID: 2033232412}
   m_Layer: 0
   m_Name: VFX_KOStars
   m_TagString: Untagged
@@ -32469,6 +32525,21 @@ Transform:
   - {fileID: 1273041500}
   m_Father: {fileID: 2018926255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2033232412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033232410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fffb737799f841828338321c277b780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FollowTarget
+  target: {fileID: 1367861052}
+  offset: {x: 0, y: 0.5, z: 0}
+  smoothTime: 0.12
 --- !u!1001 &2035268112
 PrefabInstance:
   m_ObjectHideFlags: 0

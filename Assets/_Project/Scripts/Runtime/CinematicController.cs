@@ -19,8 +19,14 @@ namespace AnimalCutscene
 
         [Header("Texts")]
         [SerializeField] private string title = "Boxing Showdown";
-        [SerializeField] private string subtitle = "An AnimalCut cinematic";
+        [Tooltip("Optional line under the title. Left empty, the names move up.")]
+        [SerializeField] private string subtitle = "";
+        [SerializeField] private string startHint = "Press Enter to start";
         [SerializeField] private string endTitle = "K.O.!";
+        [SerializeField] private string endSubtitle = "Thanks for watching!";
+        [SerializeField] private string endHint = "Press Enter to watch again";
+        [Tooltip("Team names, shown under the subtitle on both screens.")]
+        [SerializeField] private string credits = "Christian Purcariu  ·  Daria Sifer  ·  Eliana Talotta";
 
         [Header("Behaviour")]
         [Tooltip("Skip the start menu and play immediately (useful while testing in the editor).")]
@@ -203,8 +209,15 @@ namespace AnimalCutscene
             bool isStart = state == State.StartMenu;
             GUI.Label(new Rect(0f, y, Screen.width, 140f * scale), isStart ? title : endTitle, titleStyle);
             y += 140f * scale;
-            GUI.Label(new Rect(0f, y, Screen.width, 60f * scale), isStart ? subtitle : "Thanks for watching!", subtitleStyle);
-            y += 120f * scale;
+            string line = isStart ? subtitle : endSubtitle;
+            if (!string.IsNullOrEmpty(line))
+            {
+                GUI.Label(new Rect(0f, y, Screen.width, 60f * scale), line, subtitleStyle);
+                y += 60f * scale;
+            }
+
+            GUI.Label(new Rect(0f, y, Screen.width, 60f * scale), credits, subtitleStyle);
+            y += 110f * scale;
 
             if (GUI.Button(new Rect(centerX - buttonWidth * 0.5f, y, buttonWidth, buttonHeight),
                     isStart ? "Play" : "Replay", buttonStyle))
@@ -217,6 +230,9 @@ namespace AnimalCutscene
             {
                 QuitApplication();
             }
+
+            y += buttonHeight + spacing;
+            GUI.Label(new Rect(0f, y, Screen.width, 60f * scale), isStart ? startHint : endHint, subtitleStyle);
         }
 
         private void EnsureStyles()
